@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 340px; margin: 0; padding: 12px; font: 14px "Segoe UI", Arial, sans-serif; color: #1f2937; background: #fff; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  button { font: inherit; padding: 6px 12px; margin: 0 6px 6px 0; cursor: pointer; }
+  #status { margin: 6px 0; overflow-wrap: anywhere; }
+  .row { display: flex; gap: 8px; align-items: center; border-top: 1px solid #e5e7eb; padding: 5px 0; }
+  .row span { flex: 1; overflow-wrap: anywhere; }
+  .row button { margin: 0; }
+</style>
+</head>
+<body>
+  <h1>Claude kết nối tab</h1>
+  <button id="connect">Kết nối tab này</button>
+  <button id="free">Kết nối tự do (mọi trang)</button>
+  <button id="off">Ngắt tất cả</button>
+  <label><input type="checkbox" id="auto"> Cho Claude tự kết nối (mở tab riêng)</label>
+  <div id="status" role="status"></div>
+  <div id="list"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

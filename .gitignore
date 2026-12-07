@@ -1,0 +1,4 @@
+# Khoá bí mật giữa bridge.js và extension - mỗi máy tự sinh, KHÔNG đưa lên git
+extension/token.json
+node_modules/
+*.png
