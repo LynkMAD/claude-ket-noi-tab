@@ -675,6 +675,16 @@ async function handle(job) {
   }
 }
 
+// Định danh hồ sơ Chrome: mã riêng (lưu storage.local, mỗi hồ sơ một mã) + email tài khoản đăng nhập Chrome
+// (nếu có). Gửi kèm mỗi lần nhận lệnh để máy chủ chuyển lệnh đúng hồ sơ khi nhiều hồ sơ cùng cài extension.
+async function profileInfo() {
+  let { instId } = await chrome.storage.local.get('instId');
+  if (!instId) { instId = crypto.randomUUID().slice(0, 8); await chrome.storage.local.set({ instId }); }
+  let email = '';
+  try { email = (await chrome.identity.getProfileUserInfo({ accountStatus: 'ANY' })).email || ''; } catch (e) { /* không có quyền */ }
+  return { id: instId, email, tabs: Object.keys(await getTabs()).map(Number) };
+}
+
 async function poll() {
   if (polling) return;
   polling = true;
@@ -683,7 +693,7 @@ async function poll() {
       try {
         const { token } = await (await fetch(chrome.runtime.getURL('token.json'))).json();
         const headers = { 'X-Token': token, 'Content-Type': 'application/json' };
-        const res = await fetch(BRIDGE + '/poll', { method: 'POST', headers, body: '{}' });
+        const res = await fetch(BRIDGE + '/poll', { method: 'POST', headers, body: JSON.stringify(await profileInfo()) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         bridgeOk = true;
         const job = await res.json();

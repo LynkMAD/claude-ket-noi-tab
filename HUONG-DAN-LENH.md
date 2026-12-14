@@ -13,10 +13,15 @@ node bridge.js serve
 
 ## 2. Bảng lệnh
 
-Cú pháp chung: `node bridge.js <lệnh> [tab] [tham số...]`. Số tab lấy từ `tabs` hoặc `open`.
+Cú pháp chung: `node bridge.js <lệnh> [tab] [tham số...] [--ho-so <id|một phần email>]`. Số tab lấy từ `tabs` hoặc `open`.
+
+Nhiều hồ sơ Chrome cùng cài extension: `hoso` liệt kê các hồ sơ (id, email tài khoản Chrome, tab). Thêm `--ho-so <id|một phần email>`
+(hoặc biến môi trường `BRIDGE_HOSO`) để chọn hồ sơ cho `open`/`tabs`/`selfreload`. Lệnh có số tab tự đi đúng hồ sơ đã mở tab đó.
+Hồ sơ còn chạy extension bản cũ (chưa gửi định danh) hiện id `cu`.
 
 | Lệnh | Cú pháp | Ví dụ |
 |---|---|---|
+| hoso | `hoso` (liệt kê hồ sơ Chrome) | `node bridge.js hoso` |
 | tabs | `tabs` | `node bridge.js tabs` |
 | open | `open` (mở tab riêng cho Claude) | `node bridge.js open` |
 | selfreload | `selfreload` (extension tự tải lại) | `node bridge.js selfreload` |
