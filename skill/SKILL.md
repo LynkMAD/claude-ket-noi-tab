@@ -12,11 +12,12 @@ Bảng lệnh đầy đủ: `HUONG-DAN-LENH.md` trong thư mục đó, hoặc `n
 
 1. **Bật máy chủ** (chạy nền): `cd <THƯ_MỤC_CẦU_NỐI> && node bridge.js serve`
 2. **Mở tab riêng**: `node bridge.js open` → trả `{"tab": <số>}`. Tab này dùng phiên đăng nhập của người dùng.
+   Nhiều hồ sơ Chrome: `node bridge.js hoso` xem id/email, rồi `open --ho-so <id|một phần email>` để mở đúng hồ sơ.
    Không gắn vào tab có sẵn của người dùng trừ khi họ yêu cầu.
 3. **Thao tác**: `goto <tab> <url>`, `wait <tab> <ms>`, `text <tab> [selector]`, `links <tab>`, `click <tab> <i>`,
    `clickxy <tab> <x> <y>`, `type <tab> <i> "<chữ>" [clear]`, `shot <tab> <file.png>`…
 4. **NGẮT KẾT NỐI KHI XONG (BẮT BUỘC)** - trước khi trả lời người dùng:
-   - `node bridge.js off <tab>` cho MỌI tab đã mở/kết nối, kiểm tra `node bridge.js tabs` ra `[]`;
+   - `node bridge.js off <tab>` cho MỌI tab đã mở/kết nối, kiểm tra `node bridge.js tabs` ra `[]` (nhiều hồ sơ: kiểm tra từng hồ sơ với `--ho-so`);
    - dừng tiến trình `serve` (dừng tác vụ nền);
    - kiểm tra lại: `node bridge.js tabs` phải báo không kết nối được 127.0.0.1:9444;
    - báo ngắn cho người dùng là đã ngắt. Không để tab / máy chủ chạy rồi hỏi "có đóng không".
